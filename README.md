@@ -26,6 +26,18 @@ o artigo certo aparece entre os cinco primeiros em:
 É um gabarito pequeno e escrito para este projeto, então os números comparam versões entre si e
 não garantem o acerto em qualquer pergunta.
 
+## Só a busca ou a lei inteira?
+
+A lei é pequena o bastante para ir inteira no pedido à IA, então as duas formas foram medidas nas
+mesmas 30 perguntas com o `gemini-3.5-flash-lite` (25 sobre a lei e 5 fora dela):
+
+| O que a IA recebe | Citou um artigo esperado | Recusou o que está fora da lei |
+|---|---|---|
+| Os 8 artigos da busca | 20/25 | 5/5 |
+| A lei inteira | 25/25 | 5/5 |
+
+A lei inteira acertou mais, porém envia muito mais texto a cada pergunta.
+
 ## Tecnologias
 
 Python, FastAPI, PostgreSQL (pgvector), fastembed, Gemini, React e Vite.
