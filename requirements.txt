@@ -1,0 +1,11 @@
+beautifulsoup4
+fastembed
+pgserver
+pgvector
+psycopg[binary]
+pytest
+ruff
+google-genai
+fastapi
+uvicorn
+httpx

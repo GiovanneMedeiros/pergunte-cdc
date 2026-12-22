@@ -1,0 +1,68 @@
+/* Uma cor de ação, fundo liso. A letra sem serifa é a interface; a serifada é só o texto da lei. */
+:root {
+  --tinta: #14181c;
+  --cinza: #5a636b;
+  --fundo: #ffffff;
+  --suave: #f4f6f5;
+  --linha: #dfe4e2;
+  --acao: #0b5c46;
+  --acao-forte: #07412f;
+  --alerta: #a3231f;
+  --ui: "Schibsted Grotesk Variable", system-ui, sans-serif;
+  --lei: "Source Serif 4 Variable", Georgia, serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fundo); color: var(--tinta); font: 1rem/1.6 var(--ui); -webkit-font-smoothing: antialiased; }
+#root { display: flex; flex-direction: column; min-height: 100vh; }
+.topo, main, footer { width: min(100% - 2.5rem, 62rem); margin-inline: auto; }
+.topo { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1.5rem; padding: 1.25rem 0; border-bottom: 1px solid var(--linha); font-size: 0.9375rem; }
+.topo a { color: inherit; font-weight: 700; text-decoration: none; }
+.topo span { color: var(--cinza); }
+main { flex: 1; padding: clamp(2.5rem, 9vh, 6rem) 0 4rem; }
+h1 { max-width: 40rem; margin: 0 0 2rem; font-size: clamp(2rem, 4.2vw, 2.875rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.025em; text-wrap: balance; }
+h2 { margin: 0 0 0.75rem; color: var(--cinza); font-size: 0.875rem; font-weight: 600; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.busca { display: flex; align-items: flex-end; gap: 0.5rem; max-width: 46rem; padding: 0.5rem; border: 1px solid #b9c2be; border-radius: 14px; transition: border-color 120ms, box-shadow 120ms; }
+.busca:focus-within { border-color: var(--acao); box-shadow: 0 0 0 3px rgb(11 92 70 / 0.16); }
+textarea { flex: 1; min-width: 0; resize: none; field-sizing: content; max-height: 12rem; padding: 0.7rem 0.75rem; font: 1.0625rem/1.5 var(--ui); color: inherit; background: none; border: 0; outline: 0; }
+textarea::placeholder { color: #737d85; }
+.busca button { flex: none; min-height: 2.9rem; padding: 0 1.4rem; font: 600 1rem var(--ui); color: #fff; background: var(--acao); border: 0; border-radius: 9px; cursor: pointer; }
+.busca button:hover:not(:disabled) { background: var(--acao-forte); }
+.busca button:disabled { color: #6b757c; background: var(--suave); cursor: default; }
+:focus-visible { outline: 2px solid var(--acao); outline-offset: 3px; }
+textarea:focus-visible { outline: 0; }
+
+.exemplos { display: flex; flex-direction: column; align-items: flex-start; gap: 0.25rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+.exemplos button { min-height: 2.75rem; padding: 0.35rem 0; text-align: left; font: inherit; color: var(--cinza); background: none; border: 0; cursor: pointer; }
+.exemplos button:hover { color: var(--acao); text-decoration: underline; text-underline-offset: 4px; }
+
+.carregando { margin-top: 2.5rem; color: var(--cinza); }
+.erro { max-width: 46rem; margin-top: 2rem; color: var(--alerta); font-weight: 600; }
+.resultado { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--linha); }
+.resultado.so { grid-template-columns: minmax(0, 40rem); }
+.resposta p { margin: 0 0 1rem; font-size: 1.1875rem; line-height: 1.65; }
+.lei { align-self: start; padding: 1.25rem 1.5rem; background: var(--suave); border-radius: 14px; }
+details + details { border-top: 1px solid var(--linha); }
+summary { min-height: 2.75rem; padding: 0.6rem 0; font-weight: 700; cursor: pointer; }
+details p { margin: 0 0 1rem; font: 1.0625rem/1.65 var(--lei); white-space: pre-line; }
+
+footer { padding: 1.5rem 0 2rem; border-top: 1px solid var(--linha); color: var(--cinza); font-size: 0.875rem; }
+footer p { margin: 0 0 0.35rem; }
+
+@media (max-width: 48rem) {
+  .busca { flex-direction: column; align-items: stretch; }
+  .resultado { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+}
+
+/* Na tela inicial, um artigo de verdade ao lado da pergunta. */
+.folha { display: none; margin: 0; padding: 2.25rem 2rem; font: 1.125rem/1.75 var(--lei); background: #fff; border: 1px solid var(--linha); border-radius: 4px; box-shadow: 0 1px 2px rgb(20 40 32 / 0.06), 0 18px 40px -18px rgb(20 40 32 / 0.22); }
+.folha p { margin: 0 0 1rem; }
+.folha p:last-child { margin: 0; }
+.folha mark { padding: 0.05em 0.15em; color: inherit; background: #ffe58a; }
+@media (min-width: 62rem) {
+  .topo, main, footer { width: min(100% - 4rem, 70rem); }
+  main.inicio { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; column-gap: 4rem; align-content: start; }
+  main.inicio > * { grid-column: 1; }
+  main.inicio > .folha { display: block; grid-column: 2; grid-row: 1 / span 4; align-self: start; }
+}

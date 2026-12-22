@@ -1,0 +1,31 @@
+pergunta,artigos,grupo
+a loja pode se recusar a trocar o produto com defeito?,18,escolha
+"me arrependi da compra pela internet, posso devolver?",49,teste
+"cobraram um valor errado de mim, o que recebo de volta?",42,escolha
+quanto tempo tenho para reclamar de um defeito?,26,teste
+propaganda enganosa é crime?,67,escolha
+meu nome pode ficar sujo para sempre?,43,teste
+"o preço na prateleira era um e no caixa outro, a loja tem que cumprir o anunciado?",30 35,escolha
+o mercado pode me obrigar a levar um produto para poder comprar outro?,39,teste
+"recebi um cartão de crédito que nunca pedi, isso pode?",39,escolha
+"o mecânico consertou meu carro sem eu autorizar o orçamento, preciso pagar?",39 40,teste
+por quantos dias vale um orçamento?,40,escolha
+o cobrador pode ligar no meu trabalho e me fazer passar vergonha?,42 71,teste
+a garantia da loja substitui a garantia da lei?,50 24,escolha
+"tem uma cláusula no contrato dizendo que não devolvem meu dinheiro, ela vale?",51,teste
+qual o máximo de multa por atrasar uma prestação?,52,escolha
+posso pagar o financiamento adiantado e ter desconto nos juros?,52,teste
+"parei de pagar as parcelas do imóvel, perco tudo que já paguei?",53,escolha
+"o fabricante parou de vender o aparelho, ainda precisa ter peça de reposição?",32,teste
+"uma comida estragada me fez mal, quanto tempo tenho para processar?",27,escolha
+o pacote veio com menos peso do que está escrito na embalagem,19,teste
+"o serviço de pintura ficou mal feito, o que posso exigir?",20,escolha
+"estou tão endividado que não consigo nem pagar as contas básicas, a lei me protege?",54-A 104-A,teste
+"o anúncio dizia que aprovava empréstimo sem consultar SPC, pode?",54-C,escolha
+"a empresa fechou e usa o CNPJ para fugir da dívida, dá para cobrar os donos?",28,teste
+a loja precisa escrever o contrato de um jeito que dê para entender?,46 54,escolha
+"fui demitido sem justa causa, quanto recebo de rescisão?",,escolha
+como faço para pedir divórcio?,,teste
+qual a velocidade máxima em uma rodovia?,,escolha
+o dono do apartamento pode aumentar meu aluguel quando quiser?,,teste
+qual a idade mínima para se aposentar?,,escolha

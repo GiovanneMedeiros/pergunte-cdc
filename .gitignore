@@ -1,0 +1,12 @@
+.venv/
+.pgdata/
+.modelos/
+__pycache__/
+.pytest_cache/
+docs/
+.env
+avaliacao/respostas.json
+web/node_modules/
+web/dist/
+.claude/
+.ruff_cache/
