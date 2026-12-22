@@ -1,11 +1,4 @@
-beautifulsoup4
-fastembed
-pgserver
-pgvector
-psycopg[binary]
-pytest
-ruff
-google-genai
-fastapi
-uvicorn
-httpx
+beautifulsoup4==4.15.0
+fastapi==0.168.4
+google-genai==3.12.0
+uvicorn==0.58.0

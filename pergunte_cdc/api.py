@@ -13,7 +13,7 @@ class Pergunta(BaseModel):
     pergunta: str = Field(min_length=3, max_length=500)
 
 
-def criar_app(perguntar, por_minuto=5, por_dia=200, agora=time.time):
+def criar_app(perguntar, por_minuto=5, por_dia=200, agora=time.time, atras_de_proxy=False):
     """perguntar(texto) -> Resposta. Os contadores ficam na memória de um único processo."""
     app = FastAPI(title="Pergunte ao Código do Consumidor")
     recentes = {}  # endereço -> horários do último minuto
@@ -27,6 +27,9 @@ def criar_app(perguntar, por_minuto=5, por_dia=200, agora=time.time):
             hoje[:] = [dia, 0]
             recentes.clear()
         quem = pedido.client.host if pedido.client else "?"
+        if atras_de_proxy:
+            # o primeiro endereço pode ser forjado; o teto diário continua valendo
+            quem = pedido.headers.get("x-forwarded-for", quem).split(",")[0].strip()
         lista = [t for t in recentes.get(quem, []) if instante - t < 60]
         if len(lista) >= por_minuto:
             raise HTTPException(429, "Muitas perguntas seguidas. Espere um minuto.")

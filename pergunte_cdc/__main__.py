@@ -1,21 +1,17 @@
 """Uso: python -m pergunte_cdc "a loja pode se recusar a trocar o produto?"
      python -m pergunte_cdc --importar
      python -m pergunte_cdc --responder "quanto tempo tenho para reclamar?"  (usa a API do Gemini)"""
-import os
 import sys
-from pathlib import Path
 
 import pgserver
 import psycopg
 from fastembed import TextEmbedding
-from google import genai
 
-from pergunte_cdc.ambiente import carregar_env
 from pergunte_cdc.banco import buscar, indexar
+from pergunte_cdc.config import RAIZ, criar_cliente
 from pergunte_cdc.lei import ler_artigos
 from pergunte_cdc.resposta import responder
 
-RAIZ = Path(__file__).resolve().parent.parent
 MODELO = "sentence-transformers/paraphrase-multilingual-mpnet-base-v2"
 K = 8  # artigos entregues ao modelo
 
@@ -23,13 +19,6 @@ K = 8  # artigos entregues ao modelo
 def carregar_modelo(nome=MODELO):
     modelo = TextEmbedding(nome, cache_dir=str(RAIZ / ".modelos"))
     return lambda textos: list(modelo.embed(textos))
-
-
-def criar_cliente():
-    carregar_env(RAIZ / ".env")
-    if not os.environ.get("GEMINI_API_KEY"):
-        sys.exit("Falta a chave: crie o arquivo .env com a linha GEMINI_API_KEY=sua-chave")
-    return genai.Client()
 
 
 def abrir_banco():

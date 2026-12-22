@@ -1,33 +1,36 @@
-"""Uso: python -m pergunte_cdc.servidor  (depois abra http://localhost:8000)"""
-import os
-from threading import Lock
+"""Uso: python -m pergunte_cdc.servidor  (depois abra http://localhost:8000)
 
-import psycopg
+A lei inteira vai em cada pergunta: acertou mais que a busca na avaliação e cabe em um servidor pequeno."""
+import os
+
 import uvicorn
 from fastapi.staticfiles import StaticFiles
 
-from pergunte_cdc.__main__ import RAIZ, K, abrir_banco, carregar_modelo, criar_cliente
 from pergunte_cdc.api import criar_app
-from pergunte_cdc.banco import buscar
+from pergunte_cdc.config import RAIZ, criar_cliente
+from pergunte_cdc.lei import ler_artigos
 from pergunte_cdc.resposta import responder
+
+
+def carregar_lei():
+    artigos = ler_artigos((RAIZ / "dados" / "l8078.html").read_bytes())
+    return [(a.numero, "\n".join(a.partes)) for a in artigos]
 
 
 def main():
     cliente = criar_cliente()
-    embutir = carregar_modelo()
-    url = abrir_banco().get_uri()
-    trava = Lock()  # o modelo de busca é usado por um pedido de cada vez
+    lei = carregar_lei()
+    porta = os.environ.get("PORT")  # definida pela hospedagem
 
-    def perguntar(pergunta):
-        with trava, psycopg.connect(url, autocommit=True) as conn:
-            achados = buscar(conn, pergunta, embutir, k=K, modo="hibrida")
-        return responder(pergunta, [(n, t) for n, t, _ in achados], cliente)
-
-    app = criar_app(perguntar, por_dia=int(os.environ.get("PERGUNTE_POR_DIA", "200")))
+    app = criar_app(
+        lambda pergunta: responder(pergunta, lei, cliente),
+        por_dia=int(os.environ.get("PERGUNTE_POR_DIA", "200")),
+        atras_de_proxy=bool(porta),
+    )
     pagina = RAIZ / "web" / "dist"
     if pagina.exists():
         app.mount("/", StaticFiles(directory=pagina, html=True))
-    uvicorn.run(app, host="127.0.0.1", port=8000)
+    uvicorn.run(app, host="0.0.0.0" if porta else "127.0.0.1", port=int(porta or 8000))
 
 
 if __name__ == "__main__":

@@ -6,10 +6,12 @@ Lei 8.078/1990 ao lado para conferir.
 ## Como funciona
 
 1. A lei, publicada pelo Planalto, é separada por artigo.
-2. Uma busca híbrida (significado com pgvector + palavras com a busca em português do PostgreSQL)
-   seleciona os artigos mais próximos da pergunta.
-3. O Gemini responde usando só esses artigos. Citação de artigo que ele não consultou é descartada,
-   e sem citação válida o sistema diz que não sabe.
+2. A página envia a lei inteira ao Gemini junto com a pergunta.
+3. Citação de artigo que não existe é descartada, e sem citação válida o sistema diz que não sabe.
+
+Também construí uma busca híbrida (significado com pgvector + palavras com a busca em português do
+PostgreSQL). Ela foi medida contra o envio da lei inteira, que acertou mais, e por isso a página
+usa a lei inteira. A busca continua disponível pela linha de comando.
 
 ## Medindo a busca
 
@@ -36,7 +38,7 @@ mesmas 30 perguntas com o `gemini-3.5-flash-lite` (25 sobre a lei e 5 fora dela)
 | Os 8 artigos da busca | 20/25 | 5/5 |
 | A lei inteira | 25/25 | 5/5 |
 
-A lei inteira acertou mais, porém envia muito mais texto a cada pergunta.
+A lei inteira acertou mais, porém envia muito mais texto a cada pergunta. É o que a página usa.
 
 ## Tecnologias
 
@@ -50,14 +52,25 @@ Precisa de Python 3.12, Node e uma [chave do Gemini](https://aistudio.google.com
 python3.12 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 echo "GEMINI_API_KEY=sua-chave" > .env
-.venv/bin/python -m pergunte_cdc --importar
 cd web && npm install && npm run build && cd ..
 .venv/bin/python -m pergunte_cdc.servidor
 ```
 
-Depois abra http://localhost:8000. A primeira importação baixa o modelo de busca.
+Depois abra http://localhost:8000.
 
-Testes: `.venv/bin/python -m pytest`
+Busca, avaliação e testes precisam das dependências extras:
+
+```bash
+.venv/bin/pip install -r requirements-dev.txt
+.venv/bin/python -m pergunte_cdc --importar
+.venv/bin/python -m pergunte_cdc "posso devolver uma compra?"
+.venv/bin/python -m pytest
+```
+
+## Publicando no Render
+
+O arquivo [`render.yaml`](render.yaml) descreve o serviço gratuito. Crie um Blueprint a partir deste
+repositório e informe a `GEMINI_API_KEY` quando o Render pedir.
 
 ## Avisos
 

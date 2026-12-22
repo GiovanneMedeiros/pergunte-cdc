@@ -45,3 +45,21 @@ def test_falha_da_ia_vira_mensagem_sem_detalhes():
 
     r = enviar(cliente(quebra))
     assert r.status_code == 503 and "abc" not in r.text
+
+
+def test_atras_de_proxy_o_limite_vale_por_pessoa():
+    c = cliente(por_minuto=1, atras_de_proxy=True)
+
+    def de(ip):
+        return c.post("/api/perguntar", json={"pergunta": "posso devolver?"}, headers={"X-Forwarded-For": f"{ip}, 10.0.0.1"})
+
+    assert [de("1.1.1.1").status_code, de("2.2.2.2").status_code, de("1.1.1.1").status_code] == [200, 200, 429]
+
+
+def test_sem_proxy_o_cabecalho_e_ignorado():
+    c = cliente(por_minuto=1)
+    respostas = [
+        c.post("/api/perguntar", json={"pergunta": "posso devolver?"}, headers={"X-Forwarded-For": ip}).status_code
+        for ip in ("1.1.1.1", "2.2.2.2")
+    ]
+    assert respostas == [200, 429]
